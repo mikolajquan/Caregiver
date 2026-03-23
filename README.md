@@ -1,4 +1,4 @@
-# CareGiver — Atelier Edition
+# CareGiver
 
 A fashion-editorial caregiver–client matching platform.
 
