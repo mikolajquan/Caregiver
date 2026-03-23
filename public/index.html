@@ -1,210 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareGiver — The Art of Matching Care</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
 
-  <!-- NAV BAR -->
-  <header class="topbar">
-    <div class="topbar-brand">
-      <span class="brand-mark">✦</span>
-      <span class="brand-name">CareGiver</span>
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21C12 21 3 14.5 3 8.5C3 5.46 5.46 3 8.5 3C10.24 3 11.91 3.81 13 5.08C14.09 3.81 15.76 3 17.5 3C20.54 3 23 5.46 23 8.5C23 14.5 14 21 14 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 21C12 21 1 14.5 1 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">CareConnect</span>
+          <span class="logo-tagline">Matching Platform</span>
+        </div>
+      </div>
     </div>
-    <nav class="topbar-nav">
-      <button class="nav-link active" data-view="dashboard">Maison</button>
-      <button class="nav-link" data-view="caregivers">Our Caregivers</button>
-      <button class="nav-link" data-view="clients">Clients</button>
-      <button class="nav-link" data-view="match">Find a Match</button>
-      <button class="nav-link" data-view="confirmed">Confirmed</button>
-    </nav>
-    <div class="topbar-right">
-      <div class="stat-pill" id="tp-caregivers">– caregivers</div>
-      <div class="stat-pill accent" id="tp-matches">– matches</div>
+
+    <div class="sidebar-nav">
+      <p class="nav-section-label">Navigation</p>
+      <button class="nav-btn active" data-view="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-view="caregivers">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Caregivers</span>
+        <span class="nav-badge" id="nb-cg"></span>
+      </button>
+      <button class="nav-btn" data-view="clients">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Clients</span>
+        <span class="nav-badge" id="nb-cl"></span>
+      </button>
+      <button class="nav-btn" data-view="match">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        <span>Find Match</span>
+      </button>
+
+      <p class="nav-section-label" style="margin-top:8px">Activity</p>
+      <button class="nav-btn" data-view="confirmed">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Confirmed</span>
+        <span class="nav-badge accent" id="nb-mt"></span>
+      </button>
     </div>
-  </header>
 
-  <!-- MAIN -->
-  <main class="main">
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="user-av">A</div>
+        <div>
+          <div class="user-name">Admin</div>
+          <div class="user-role">Coordinator</div>
+        </div>
+      </div>
+    </div>
+  </nav>
 
-    <!-- ══ DASHBOARD ══════════════════════════════════════════════════════════ -->
-    <section class="view active" id="view-dashboard">
+  <!-- CONTENT -->
+  <div class="content-wrap">
 
-      <div class="hero">
-        <div class="hero-text">
-          <p class="hero-overline">The art of caregiving</p>
-          <h1 class="hero-headline">Where Compassion<br/><em>Meets Precision</em></h1>
-          <p class="hero-body">CareGiver curates extraordinary care relationships — pairing clients with caregivers whose skills, presence, and availability create a perfect composition.</p>
-          <div class="hero-actions">
-            <button class="btn-hero" data-view="match">Find Your Match</button>
-            <button class="btn-hero-ghost" data-view="caregivers">Meet Our Caregivers</button>
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left" id="page-title">Dashboard</div>
+      <div class="topbar-right" id="topbar-action"></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ── DASHBOARD ─────────────────────────────────────── -->
+      <section class="view active" id="view-dashboard">
+
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="stat-val" id="s-cg">—</div>
+              <div class="stat-lbl">Caregivers</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <div>
+              <div class="stat-val" id="s-cl">—</div>
+              <div class="stat-lbl">Clients</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            </div>
+            <div>
+              <div class="stat-val" id="s-mt">—</div>
+              <div class="stat-lbl">Matches Made</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="stat-val" id="s-cf">—</div>
+              <div class="stat-lbl">Active Pairs</div>
+            </div>
           </div>
         </div>
-        <div class="hero-feature">
-          <div class="hero-card-stack" id="hero-stack"></div>
-        </div>
-      </div>
 
-      <div class="dash-stats">
-        <div class="ds-item">
-          <div class="ds-num" id="ds-cg">—</div>
-          <div class="ds-label">Caregivers</div>
-        </div>
-        <div class="ds-divider"></div>
-        <div class="ds-item">
-          <div class="ds-num" id="ds-cl">—</div>
-          <div class="ds-label">Clients</div>
-        </div>
-        <div class="ds-divider"></div>
-        <div class="ds-item">
-          <div class="ds-num" id="ds-mt">—</div>
-          <div class="ds-label">Matches Made</div>
-        </div>
-        <div class="ds-divider"></div>
-        <div class="ds-item">
-          <div class="ds-num" id="ds-cf">—</div>
-          <div class="ds-label">Active Pairs</div>
-        </div>
-      </div>
-
-      <div class="editorial-section">
-        <div class="section-header">
-          <h2 class="section-title">Featured Caregivers</h2>
-          <button class="section-link" data-view="caregivers">View Collection →</button>
-        </div>
-        <div class="featured-strip" id="featured-strip"></div>
-      </div>
-
-      <div class="editorial-section">
-        <div class="section-header">
-          <h2 class="section-title">Awaiting a Match</h2>
-          <button class="section-link" data-view="clients">All Clients →</button>
-        </div>
-        <div class="client-strip" id="client-strip"></div>
-      </div>
-
-    </section>
-
-    <!-- ══ CAREGIVERS ════════════════════════════════════════════════════════ -->
-    <section class="view" id="view-caregivers">
-      <div class="page-masthead">
-        <p class="masthead-overline">Our Roster</p>
-        <h1 class="masthead-title">The Caregivers</h1>
-        <p class="masthead-body">Each professional is selected for more than credentials. We look for presence, empathy, and a calling that runs deeper than a job.</p>
-      </div>
-      <div class="cg-editorial-grid" id="cg-editorial-grid"></div>
-    </section>
-
-    <!-- ══ CLIENTS ═══════════════════════════════════════════════════════════ -->
-    <section class="view" id="view-clients">
-      <div class="page-masthead">
-        <p class="masthead-overline">Those We Serve</p>
-        <h1 class="masthead-title">Our Clients</h1>
-        <p class="masthead-body">Every client carries a unique story. Our matching process honours that complexity — finding not just qualified care, but the right chemistry.</p>
-        <button class="btn-primary" id="add-client-btn" style="margin-top:24px">+ Add Client</button>
-      </div>
-      <div class="client-editorial-grid" id="client-editorial-grid"></div>
-
-      <!-- Add Client Modal -->
-      <div class="modal-veil hidden" id="client-modal">
-        <div class="modal-panel">
-          <button class="modal-x" id="close-client-modal">✕</button>
-          <p class="modal-overline">New Profile</p>
-          <h3 class="modal-title">Add a Client</h3>
-          <div class="modal-form">
-            <div class="fg">
-              <label>Full Name</label>
-              <input type="text" id="client-name" placeholder="e.g. Eleanor Vance" />
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Caregivers</h2>
+              <button class="text-link" data-view="caregivers">See all →</button>
             </div>
-            <div class="fg-row">
-              <div class="fg">
-                <label>Age</label>
-                <input type="number" id="client-age" placeholder="Age" />
-              </div>
-              <div class="fg">
-                <label>Location</label>
-                <input type="text" id="client-location" placeholder="City, State" />
-              </div>
+            <div id="d-caregivers"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Clients Awaiting Match</h2>
+              <button class="text-link" data-view="clients">See all →</button>
             </div>
-            <div class="fg">
-              <label>Care Needs</label>
-              <div class="pill-group" id="needs-pills">
-                <label><input type="checkbox" value="Elderly Care"/>Elderly Care</label>
-                <label><input type="checkbox" value="Dementia"/>Dementia</label>
-                <label><input type="checkbox" value="Post-Surgery Recovery"/>Post-Surgery Recovery</label>
-                <label><input type="checkbox" value="Mobility Assistance"/>Mobility Assistance</label>
-                <label><input type="checkbox" value="Medication Management"/>Medication Management</label>
-                <label><input type="checkbox" value="Pediatric Care"/>Pediatric Care</label>
-                <label><input type="checkbox" value="Special Needs"/>Special Needs</label>
-                <label><input type="checkbox" value="Developmental Support"/>Developmental Support</label>
-                <label><input type="checkbox" value="Mental Health Support"/>Mental Health Support</label>
-                <label><input type="checkbox" value="Autism Spectrum"/>Autism Spectrum</label>
-                <label><input type="checkbox" value="Behavioral Support"/>Behavioral Support</label>
-                <label><input type="checkbox" value="Companionship"/>Companionship</label>
-                <label><input type="checkbox" value="Nutrition & Meal Prep"/>Nutrition & Meal Prep</label>
-              </div>
-            </div>
-            <div class="fg">
-              <label>Preferred Days</label>
-              <div class="pill-group" id="days-pills">
-                <label><input type="checkbox" value="Monday"/>Mon</label>
-                <label><input type="checkbox" value="Tuesday"/>Tue</label>
-                <label><input type="checkbox" value="Wednesday"/>Wed</label>
-                <label><input type="checkbox" value="Thursday"/>Thu</label>
-                <label><input type="checkbox" value="Friday"/>Fri</label>
-                <label><input type="checkbox" value="Saturday"/>Sat</label>
-                <label><input type="checkbox" value="Sunday"/>Sun</label>
-              </div>
-            </div>
-            <div class="fg">
-              <label>Care Notes</label>
-              <textarea id="client-notes" placeholder="Anything important we should know..."></textarea>
-            </div>
-            <button class="btn-primary full" id="save-client-btn">Save Profile</button>
+            <div id="d-clients"></div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ══ MATCH ══════════════════════════════════════════════════════════════ -->
-    <section class="view" id="view-match">
-      <div class="page-masthead">
-        <p class="masthead-overline">The Matchmaking</p>
-        <h1 class="masthead-title">Find a Match</h1>
-        <p class="masthead-body">Select a client below. Our algorithm scores every caregiver across specialty, availability, location, language, and experience.</p>
-      </div>
+      </section>
 
-      <div class="match-layout">
-        <div class="match-client-rail">
-          <p class="rail-label">Select a client</p>
-          <div id="match-rail"></div>
-        </div>
-        <div class="match-stage">
-          <div id="match-placeholder" class="match-empty">
-            <div class="match-empty-icon">✦</div>
-            <p>Choose a client to see their curated matches</p>
+      <!-- ── CAREGIVERS ──────────────────────────────────────── -->
+      <section class="view" id="view-caregivers">
+        <div class="grid-3" id="cg-grid"></div>
+      </section>
+
+      <!-- ── CLIENTS ─────────────────────────────────────────── -->
+      <section class="view" id="view-clients">
+        <div class="grid-3" id="cl-grid"></div>
+
+        <!-- Modal -->
+        <div class="overlay hidden" id="cl-modal">
+          <div class="modal">
+            <div class="modal-head">
+              <h3 class="modal-title">Add New Client</h3>
+              <button class="modal-close" id="close-modal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" id="f-name" placeholder="e.g. Eleanor Vance"/>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Age</label>
+                  <input type="number" id="f-age" placeholder="Age"/>
+                </div>
+                <div class="field">
+                  <label>Location</label>
+                  <input type="text" id="f-loc" placeholder="City, State"/>
+                </div>
+              </div>
+              <div class="field">
+                <label>Care Needs</label>
+                <div class="chip-group" id="f-needs">
+                  <label><input type="checkbox" value="Elderly Care"/>Elderly Care</label>
+                  <label><input type="checkbox" value="Dementia"/>Dementia</label>
+                  <label><input type="checkbox" value="Post-Surgery Recovery"/>Post-Surgery</label>
+                  <label><input type="checkbox" value="Mobility Assistance"/>Mobility</label>
+                  <label><input type="checkbox" value="Medication Management"/>Medication</label>
+                  <label><input type="checkbox" value="Pediatric Care"/>Pediatric</label>
+                  <label><input type="checkbox" value="Special Needs"/>Special Needs</label>
+                  <label><input type="checkbox" value="Developmental Support"/>Development</label>
+                  <label><input type="checkbox" value="Mental Health Support"/>Mental Health</label>
+                  <label><input type="checkbox" value="Autism Spectrum"/>Autism</label>
+                  <label><input type="checkbox" value="Behavioral Support"/>Behavioral</label>
+                  <label><input type="checkbox" value="Companionship"/>Companionship</label>
+                  <label><input type="checkbox" value="Nutrition & Meal Prep"/>Nutrition</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Preferred Days</label>
+                <div class="chip-group" id="f-days">
+                  <label><input type="checkbox" value="Monday"/>Mon</label>
+                  <label><input type="checkbox" value="Tuesday"/>Tue</label>
+                  <label><input type="checkbox" value="Wednesday"/>Wed</label>
+                  <label><input type="checkbox" value="Thursday"/>Thu</label>
+                  <label><input type="checkbox" value="Friday"/>Fri</label>
+                  <label><input type="checkbox" value="Saturday"/>Sat</label>
+                  <label><input type="checkbox" value="Sunday"/>Sun</label>
+                </div>
+              </div>
+              <div class="field">
+                <label>Notes</label>
+                <textarea id="f-notes" placeholder="Any important care notes…"></textarea>
+              </div>
+              <button class="btn-primary full" id="save-client">Save Client</button>
+            </div>
           </div>
-          <div id="match-output" class="hidden"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ══ CONFIRMED ══════════════════════════════════════════════════════════ -->
-    <section class="view" id="view-confirmed">
-      <div class="page-masthead">
-        <p class="masthead-overline">Active Relationships</p>
-        <h1 class="masthead-title">Confirmed Matches</h1>
-        <p class="masthead-body">The following care partnerships have been confirmed. Each pair has been thoughtfully curated for compatibility and care continuity.</p>
-      </div>
-      <div id="confirmed-list"></div>
-    </section>
+      <!-- ── MATCH ───────────────────────────────────────────── -->
+      <section class="view" id="view-match">
+        <div class="match-layout">
+          <aside class="match-aside">
+            <p class="aside-label">Select a client</p>
+            <div id="match-list"></div>
+          </aside>
+          <div class="match-main">
+            <div class="match-empty" id="match-empty">
+              <div class="empty-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              </div>
+              <p class="empty-title">Select a client</p>
+              <p class="empty-sub">Choose a client from the left to see their ranked caregiver matches.</p>
+            </div>
+            <div id="match-results" class="hidden"></div>
+          </div>
+        </div>
+      </section>
 
-  </main>
+      <!-- ── CONFIRMED ───────────────────────────────────────── -->
+      <section class="view" id="view-confirmed">
+        <div id="confirmed-wrap"></div>
+      </section>
+
+    </main>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
   <script src="app.js"></script>
