@@ -1,7 +1,7 @@
 {
-  "name": "careconnect",
+  "name": "ccconnect",
   "version": "3.0.0",
-  "description": "CareConnect — Clean Caregiver Matching Platform",
+  "description": "CCConnect — Clean Caregiver Matching Platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
