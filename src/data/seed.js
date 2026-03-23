@@ -1,117 +1,102 @@
 // src/data/seed.js
 const { v4: uuidv4 } = require('uuid');
 
-// Caregiver avatars — unique illustrated style via DiceBear
-const avatarBase = (seed) => `https://api.dicebear.com/7.x/personas/svg?seed=${seed}&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf`;
-
 const caregivers = [
   {
     id: uuidv4(),
     role: 'caregiver',
-    name: 'Jupiter',
-    fullName: 'Jupiter Alaine',
-    photo: avatarBase('Jupiter'),
-    tagline: 'Radiant presence, steady hands',
+    name: 'Jupiter Alaine',
+    initials: 'JA',
+    hue: '210',
     specialties: ['Elderly Care', 'Dementia', 'Companionship'],
     availability: ['Monday', 'Tuesday', 'Wednesday', 'Friday'],
     location: 'Seattle, WA',
     rating: 4.9,
     experience: 9,
     languages: ['English', 'French'],
-    certifications: ['CPR Certified', 'CNA', 'Alzheimer\'s Care'],
-    bio: 'Named for the largest planet, Jupiter brings a gravitational warmth to every room. Specializes in memory-care and end-of-life companionship.',
-    hourlyRate: 30,
-    color: '#c8a97e'
+    certifications: ['CNA', 'Alzheimer\'s Care', 'CPR'],
+    bio: 'Specializes in memory-care and end-of-life companionship with 9 years of experience.',
+    hourlyRate: 30
   },
   {
     id: uuidv4(),
     role: 'caregiver',
-    name: 'Fleurimon',
-    fullName: 'Fleurimon Désir',
-    photo: avatarBase('Fleurimon'),
-    tagline: 'Blooming care, rooted in compassion',
+    name: 'Fleurimon Désir',
+    initials: 'FD',
+    hue: '340',
     specialties: ['Pediatric Care', 'Special Needs', 'Developmental Support'],
     availability: ['Tuesday', 'Wednesday', 'Thursday', 'Saturday'],
     location: 'Bellevue, WA',
     rating: 5.0,
     experience: 7,
     languages: ['English', 'Haitian Creole', 'French'],
-    certifications: ['CPR Certified', 'Pediatric First Aid', 'ABA Therapy'],
-    bio: 'Fleurimon — "flower of the world" — brings blossoming patience and culturally rich care to children with developmental and special needs.',
-    hourlyRate: 32,
-    color: '#d4a5c9'
+    certifications: ['Pediatric First Aid', 'ABA Therapy', 'CPR'],
+    bio: 'Brings culturally rich, evidence-based care to children with developmental and special needs.',
+    hourlyRate: 32
   },
   {
     id: uuidv4(),
     role: 'caregiver',
-    name: 'Quan',
-    fullName: 'Quan Minh Lê',
-    photo: avatarBase('Quan'),
-    tagline: 'Precision care, gentle authority',
+    name: 'Quan Minh Lê',
+    initials: 'QL',
+    hue: '175',
     specialties: ['Post-Surgery Recovery', 'Mobility Assistance', 'Medication Management'],
     availability: ['Monday', 'Wednesday', 'Thursday', 'Friday', 'Sunday'],
     location: 'Redmond, WA',
     rating: 4.8,
     experience: 6,
     languages: ['English', 'Vietnamese', 'Mandarin'],
-    certifications: ['CPR Certified', 'Home Health Aide', 'Wound Care'],
-    bio: 'Quan embodies quiet precision — his clinical background in post-operative recovery is matched only by his deep attentiveness to patient comfort.',
-    hourlyRate: 27,
-    color: '#7ec8c8'
+    certifications: ['Home Health Aide', 'Wound Care', 'CPR'],
+    bio: 'Clinical background in post-operative recovery with deep attentiveness to patient comfort.',
+    hourlyRate: 27
   },
   {
     id: uuidv4(),
     role: 'caregiver',
-    name: 'Mikolai',
-    fullName: 'Mikolai Voss',
-    photo: avatarBase('Mikolai'),
-    tagline: 'Structured calm, behavioral mastery',
+    name: 'Mikolai Voss',
+    initials: 'MV',
+    hue: '250',
     specialties: ['Mental Health Support', 'Autism Spectrum', 'Behavioral Support'],
     availability: ['Monday', 'Tuesday', 'Friday', 'Saturday', 'Sunday'],
     location: 'Kirkland, WA',
     rating: 4.9,
     experience: 8,
     languages: ['English', 'German', 'Polish'],
-    certifications: ['CPR Certified', 'Mental Health First Aid', 'Crisis Intervention'],
-    bio: 'Mikolai is a sculptor of safe environments — his methodical, trauma-informed approach creates stability for clients navigating behavioral and mental health challenges.',
-    hourlyRate: 34,
-    color: '#a0b4d4'
+    certifications: ['Mental Health First Aid', 'Crisis Intervention', 'CPR'],
+    bio: 'Trauma-informed approach creates stability for clients navigating behavioral and mental health challenges.',
+    hourlyRate: 34
   },
   {
     id: uuidv4(),
     role: 'caregiver',
-    name: 'Jupilai',
-    fullName: 'Jupilai Tangaroa',
-    photo: avatarBase('Jupilai'),
-    tagline: 'Ocean-deep care, island warmth',
+    name: 'Jupilai Tangaroa',
+    initials: 'JT',
+    hue: '145',
     specialties: ['Elderly Care', 'Physical Therapy Support', 'Nutrition & Meal Prep'],
     availability: ['Tuesday', 'Thursday', 'Friday', 'Saturday'],
     location: 'Seattle, WA',
     rating: 4.7,
     experience: 5,
     languages: ['English', 'Samoan', 'Tongan'],
-    certifications: ['CPR Certified', 'CNA', 'Nutrition Care'],
-    bio: 'Jupilai carries the spirit of the Pacific — generous, grounded, and deeply attuned to holistic wellbeing through movement, nourishment, and human connection.',
-    hourlyRate: 25,
-    color: '#98c9a3'
+    certifications: ['CNA', 'Nutrition Care', 'CPR'],
+    bio: 'Holistic approach through movement, nourishment, and genuine human connection.',
+    hourlyRate: 25
   },
   {
     id: uuidv4(),
     role: 'caregiver',
-    name: 'Mikmon',
-    fullName: 'Mikmon Osei',
-    photo: avatarBase('Mikmon'),
-    tagline: 'Bold advocacy, tender delivery',
+    name: 'Mikmon Osei',
+    initials: 'MO',
+    hue: '30',
     specialties: ['Elderly Care', 'Dementia', 'Mobility Assistance', 'Companionship'],
     availability: ['Monday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'],
     location: 'Bellevue, WA',
     rating: 4.8,
     experience: 10,
     languages: ['English', 'Twi', 'French'],
-    certifications: ['CPR Certified', 'CNA', 'Dementia Care Specialist'],
-    bio: 'Mikmon\'s decade of experience speaks to a calling. He advocates fiercely for client dignity while delivering care that is tender, consistent, and affirming.',
-    hourlyRate: 29,
-    color: '#e8b87a'
+    certifications: ['CNA', 'Dementia Care Specialist', 'CPR'],
+    bio: 'A decade of experience delivering consistent, dignified, and affirming care to older adults.',
+    hourlyRate: 29
   }
 ];
 
@@ -119,72 +104,62 @@ const clients = [
   {
     id: uuidv4(),
     role: 'client',
-    name: 'Robert',
-    fullName: 'Robert Harrison',
-    photo: avatarBase('Robert'),
+    name: 'Robert Harrison',
+    initials: 'RH',
     needs: ['Elderly Care', 'Dementia', 'Medication Management'],
     preferredDays: ['Monday', 'Wednesday', 'Friday'],
     location: 'Seattle, WA',
     age: 78,
     languages: ['English'],
-    notes: 'Early-stage dementia. Needs daily routine reinforcement and gentle medication reminders.',
-    status: 'seeking'
+    notes: 'Early-stage dementia. Needs daily routine reinforcement and medication reminders.'
   },
   {
     id: uuidv4(),
     role: 'client',
-    name: 'Linda',
-    fullName: 'Linda Park',
-    photo: avatarBase('Linda'),
+    name: 'Linda Park',
+    initials: 'LP',
     needs: ['Post-Surgery Recovery', 'Mobility Assistance', 'Physical Therapy Support'],
     preferredDays: ['Tuesday', 'Thursday', 'Saturday'],
     location: 'Bellevue, WA',
     age: 65,
     languages: ['English'],
-    notes: 'Recovering from hip replacement. Requires mobility support and guided PT exercises.',
-    status: 'seeking'
+    notes: 'Recovering from hip replacement. Requires mobility support and guided PT exercises.'
   },
   {
     id: uuidv4(),
     role: 'client',
-    name: 'Tommy',
-    fullName: 'Tommy Nguyen',
-    photo: avatarBase('Tommy'),
+    name: 'Tommy Nguyen',
+    initials: 'TN',
     needs: ['Pediatric Care', 'Special Needs', 'Developmental Support'],
     preferredDays: ['Monday', 'Wednesday', 'Friday', 'Saturday'],
     location: 'Redmond, WA',
     age: 9,
     languages: ['English', 'Vietnamese'],
-    notes: 'Autistic child who thrives with structured play and sensory-aware environments.',
-    status: 'seeking'
+    notes: 'Autistic child who thrives with structured play and sensory-aware environments.'
   },
   {
     id: uuidv4(),
     role: 'client',
-    name: 'James',
-    fullName: 'James Okafor Sr.',
-    photo: avatarBase('James'),
+    name: 'James Okafor',
+    initials: 'JO',
     needs: ['Elderly Care', 'Companionship', 'Nutrition & Meal Prep'],
     preferredDays: ['Tuesday', 'Thursday', 'Sunday'],
     location: 'Seattle, WA',
     age: 82,
     languages: ['English', 'Yoruba'],
-    notes: 'Widower who values cultural connection and lively conversation alongside daily meal support.',
-    status: 'seeking'
+    notes: 'Widower who values cultural connection and lively conversation alongside meal support.'
   },
   {
     id: uuidv4(),
     role: 'client',
-    name: 'Sofia',
-    fullName: 'Sofia Reyes-Mora',
-    photo: avatarBase('Sofia'),
+    name: 'Sofia Reyes',
+    initials: 'SR',
     needs: ['Mental Health Support', 'Autism Spectrum', 'Behavioral Support'],
     preferredDays: ['Monday', 'Wednesday', 'Friday', 'Sunday'],
     location: 'Kirkland, WA',
     age: 17,
     languages: ['English', 'Spanish'],
-    notes: 'Teenager navigating autism and anxiety transitions. Needs calm, structured behavioral support.',
-    status: 'seeking'
+    notes: 'Teenager navigating autism and anxiety transitions. Needs calm, structured support.'
   }
 ];
 
