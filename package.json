@@ -1,15 +1,8 @@
 {
-  "name": "caregiver",
-  "version": "2.0.0",
-  "description": "CareGiver — Caregiver-Client Matching Platform",
+  "name": "careconnect",
+  "version": "3.0.0",
+  "description": "CareConnect — Clean Caregiver Matching Platform",
   "main": "server.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mikolajquan/Caregiver.git"
-  },
-  "bugs": {
-    "url": "https://github.com/mikolajquan/Caregiver/issues"
-  },
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
