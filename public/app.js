@@ -1,4 +1,4 @@
-// app.js — CareConnect v3 (Clean)
+// app.js — CCConnect v3 (Clean)
 
 const API = '';
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
