@@ -172,7 +172,7 @@ async function loadCaregivers() {
       <div class="cg-footer">
         <div>
           <div class="cg-rate">$${cg.hourlyRate}<span>/hr</span></div>
-          <div style="font-size:11px;color:var(--txt-3);margin-top:2px">${cg.experience} yrs · 🗣 ${cg.languages.join(', ')}</div>
+          <div style="font-size:11px;color:var(--txt-3);margin-top:2px">${cg.experience} yrs · ${cg.languages.join(', ')}</div>
         </div>
         ${dayPips(cg.availability)}
       </div>
@@ -193,7 +193,7 @@ async function loadClients() {
         <div class="cl-av">${cl.initials || initials(cl.name)}</div>
         <div>
           <div class="cl-name">${cl.name}</div>
-          <div class="cl-meta">Age ${cl.age} · ${cl.location} · 🗣 ${(cl.languages||['English']).join(', ')}</div>
+          <div class="cl-meta">Age ${cl.age} · ${cl.location} · ${(cl.languages||['English']).join(', ')}</div>
         </div>
       </div>
       <div class="cl-card-body">
