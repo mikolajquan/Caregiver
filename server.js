@@ -82,5 +82,5 @@ app.get('/api/stats', (_, res) => res.json({ success: true, data: {
 
 app.get('*', (_, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
-app.listen(PORT, () => console.log(`\n✦  CCConnect  →  http://localhost:${PORT}\n`));
+app.listen(PORT, () => console.log(`\n CCConnect  →  http://localhost:${PORT}\n`));
 module.exports = app;
